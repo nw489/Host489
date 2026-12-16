@@ -22,7 +22,7 @@ interface AuthResponse {
 })
 export class AuthService {
 
-  private readonly API = 'http://localhost:3000/api';
+ private readonly API = 'https://host489-backend.onrender.com/api';
 
   private subject = new BehaviorSubject<AuthState>({
     authenticated: false,
