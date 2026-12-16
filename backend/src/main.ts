@@ -35,7 +35,10 @@ app.use(
   }),
 );
 
-  await app.listen(3000);
+const port = process.env.PORT || 3000;
+await app.listen(port, '0.0.0.0');
+
+console.log(`Backend started on port ${port}`);
   console.log('Backend: http://localhost:3000');
 }
 bootstrap();
