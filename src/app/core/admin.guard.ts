@@ -9,7 +9,7 @@ export const adminGuard: CanActivateFn = () => {
   const router = inject(Router);
 
   return http.get<{ authenticated: boolean; role: string }>(
-    'http://localhost:3000/api/me',
+    'https://host489backend.onrender.com/api/me'',
     { withCredentials: true }
   ).pipe(
     map(res => {
