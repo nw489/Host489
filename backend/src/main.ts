@@ -1,12 +1,13 @@
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import * as session from 'express-session';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  // ← меняем тип на NestExpressApplication
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  // ← ГЛАВНОЕ ИСПРАВЛЕНИЕ: доверяем прокси Render,
-  // чтобы express-session видел HTTPS и ставил Secure-cookie
+  // ← теперь .set() доступен
   app.set('trust proxy', 1);
 
   app.enableCors({
@@ -29,7 +30,7 @@ async function bootstrap() {
       secret: process.env.SESSION_SECRET || 'development-secret-change-this',
       resave: false,
       saveUninitialized: false,
-      proxy: true, // ← тоже полезно: явно говорим express-session про прокси
+      proxy: true,
       cookie: {
         httpOnly: true,
         secure: true,
