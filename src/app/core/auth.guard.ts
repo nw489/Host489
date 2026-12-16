@@ -9,7 +9,7 @@ export const authGuard: CanActivateFn = () => {
   const router = inject(Router);
 
   return http.get<{ authenticated: boolean }>(
-    'http://localhost:3000/api/me',
+    'https://host489backend.onrender.com/api/me',
     { withCredentials: true }
   ).pipe(
     map(res => {
