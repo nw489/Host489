@@ -7,7 +7,7 @@ import { AdminUser, Profile } from './models';
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   // URL задеплоенного бэкенда на Render (подставь свой, если отличается)
-  private baseUrl = 'https://host489-backend.onrender.com';
+  private baseUrl = 'https://host489backend.onrender.com';
 
   constructor(private http: HttpClient) {}
 
